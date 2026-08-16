@@ -1,0 +1,6 @@
+{
+  "name": "00s లో",
+  "description": "A nostalgic cinematic music space celebrating Telugu songs from the 2000–2018 era.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
