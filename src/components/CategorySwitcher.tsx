@@ -1,9 +1,9 @@
 import React from 'react';
-import { Category } from '../types';
+import { Playlist } from '../types';
 import { motion } from 'motion/react';
 
 interface CategorySwitcherProps {
-  categories: Category[];
+  categories: Playlist[];
   activeCategoryId: string;
   onSelectCategory: (categoryId: string) => void;
 }
@@ -19,6 +19,7 @@ export const CategorySwitcher: React.FC<CategorySwitcherProps> = ({
       <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar py-1 px-1 max-w-full">
         {categories.map((category) => {
           const isActive = category.id === activeCategoryId;
+          const displayName = category.name || (category as any).label;
           return (
             <button
               key={category.id}
@@ -38,7 +39,7 @@ export const CategorySwitcher: React.FC<CategorySwitcherProps> = ({
                 />
               )}
               <span className="relative z-10 font-medium">
-                {category.label}
+                {displayName}
               </span>
             </button>
           );

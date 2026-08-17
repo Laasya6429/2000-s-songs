@@ -1,6 +1,6 @@
 import React from 'react';
 import { Song } from '../types';
-import { Play, Pause, SkipBack, SkipForward, Volume2, VolumeX } from 'lucide-react';
+import { Play, Pause, SkipBack, SkipForward, AlertCircle } from 'lucide-react';
 import { motion } from 'motion/react';
 
 interface MusicPlayerProps {
@@ -14,6 +14,7 @@ interface MusicPlayerProps {
   onSeek: (time: number) => void;
   volume: number;
   onVolumeChange: (vol: number) => void;
+  errorMessage?: string | null;
 }
 
 export const MusicPlayer: React.FC<MusicPlayerProps> = ({
@@ -27,14 +28,16 @@ export const MusicPlayer: React.FC<MusicPlayerProps> = ({
   onSeek,
   volume,
   onVolumeChange,
+  errorMessage,
 }) => {
   const formatTime = (secs: number) => {
+    if (isNaN(secs) || secs < 0) return '0:00';
     const m = Math.floor(secs / 60);
     const s = Math.floor(secs % 60);
     return `${m}:${s < 10 ? '0' : ''}${s}`;
   };
 
-  const progressPercent = duration > 0 ? (currentTime / duration) * 100 : 0;
+  const progressPercent = duration > 0 ? Math.min(100, (currentTime / duration) * 100) : 0;
 
   return (
     <motion.div
@@ -42,12 +45,19 @@ export const MusicPlayer: React.FC<MusicPlayerProps> = ({
       initial={{ y: 20, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-      className="w-full max-w-xl mx-auto rounded-2xl bg-[#14120f]/85 border border-white/10 backdrop-blur-xl p-3.5 sm:p-4 text-[#f6f1e7] shadow-2xl relative"
+      className="w-full max-w-xl mx-auto rounded-2xl bg-[#14120f]/90 border border-white/10 backdrop-blur-xl p-3.5 sm:p-4 text-[#f6f1e7] shadow-2xl relative"
     >
       <div className="flex flex-col gap-2.5">
+        {/* Error notification banner if any */}
+        {errorMessage && (
+          <div className="flex items-center gap-2 px-2.5 py-1 rounded-lg bg-[#8a4b38]/40 border border-[#8a4b38]/50 text-[11px] text-[#f6f1e7] animate-pulse">
+            <AlertCircle className="w-3.5 h-3.5 text-[#c97a56] flex-shrink-0" />
+            <span className="truncate">{errorMessage}</span>
+          </div>
+        )}
+
         {/* Upper Row: Artwork, Song & Movie Info, Controls */}
         <div className="flex items-center justify-between gap-3">
-          
           {/* Left: Artwork + Track Details */}
           <div className="flex items-center gap-3 min-w-0">
             <div className="relative w-12 h-12 rounded-xl overflow-hidden flex-shrink-0 border border-white/10 bg-[#0d0c0a]">

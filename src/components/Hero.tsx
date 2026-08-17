@@ -1,5 +1,5 @@
 import React from 'react';
-import { Song, Category } from '../types';
+import { Song, Playlist } from '../types';
 import { MusicPlayer } from './MusicPlayer';
 import { CategorySwitcher } from './CategorySwitcher';
 import { motion } from 'motion/react';
@@ -17,9 +17,10 @@ interface HeroProps {
   onSeek: (time: number) => void;
   volume: number;
   onVolumeChange: (vol: number) => void;
-  categories: Category[];
+  categories: Playlist[];
   activeCategoryId: string;
   onSelectCategory: (id: string) => void;
+  errorMessage?: string | null;
 }
 
 export const Hero: React.FC<HeroProps> = ({
@@ -36,6 +37,7 @@ export const Hero: React.FC<HeroProps> = ({
   categories,
   activeCategoryId,
   onSelectCategory,
+  errorMessage,
 }) => {
   return (
     <section
@@ -51,7 +53,7 @@ export const Hero: React.FC<HeroProps> = ({
             referrerPolicy="no-referrer"
             className="w-full h-full object-cover object-center brightness-[0.75] contrast-[1.05] saturate-[0.9]"
           />
-          {/* Subtle cinematic gradient overlays - keeping 70% atmosphere dominant */}
+          {/* Subtle cinematic gradient overlays - keeping atmosphere dominant */}
           <div className="absolute inset-0 bg-gradient-to-t from-[#0c0a08] via-transparent to-black/40" />
           <div className="absolute inset-0 bg-black/20" />
         </div>
@@ -114,6 +116,7 @@ export const Hero: React.FC<HeroProps> = ({
           onSeek={onSeek}
           volume={volume}
           onVolumeChange={onVolumeChange}
+          errorMessage={errorMessage}
         />
 
         {/* Simple PLAYLISTS CTA Button */}

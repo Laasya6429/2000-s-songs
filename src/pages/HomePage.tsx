@@ -1,6 +1,6 @@
 import React from 'react';
 import { Hero } from '../components/Hero';
-import { Song, Category } from '../types';
+import { Song, Playlist } from '../types';
 import { Footer } from '../sections/Footer';
 
 interface HomePageProps {
@@ -14,10 +14,11 @@ interface HomePageProps {
   onSeek: (time: number) => void;
   volume: number;
   onVolumeChange: (vol: number) => void;
-  categories: Category[];
+  categories: Playlist[];
   activeCategoryId: string;
   onSelectCategory: (id: string) => void;
   onOpenAbout?: () => void;
+  errorMessage?: string | null;
 }
 
 export const HomePage: React.FC<HomePageProps> = ({
@@ -35,10 +36,11 @@ export const HomePage: React.FC<HomePageProps> = ({
   activeCategoryId,
   onSelectCategory,
   onOpenAbout,
+  errorMessage,
 }) => {
   return (
     <div className="min-h-screen bg-[#0c0a08] text-[#f6f1e7] flex flex-col justify-between">
-      {/* Pristine Hero Section (Maintained Exactly as it is with PLAYLISTS CTA) */}
+      {/* Pristine Hero Section (Maintained with YouTube Playback & Playlists CTA) */}
       <main className="w-full">
         <Hero
           currentSong={currentSong}
@@ -54,6 +56,7 @@ export const HomePage: React.FC<HomePageProps> = ({
           categories={categories}
           activeCategoryId={activeCategoryId}
           onSelectCategory={onSelectCategory}
+          errorMessage={errorMessage}
         />
       </main>
 
